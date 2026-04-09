@@ -1,20 +1,17 @@
 <?php
 
-use App\Domain\Content\Models\Post;
-use App\Domain\Engagement\Actions\CreateCommentAction;
 use App\Domain\Engagement\Models\Comment;
+use App\Models\User;
 use Livewire\Attributes\Computed;
 use Livewire\Volt\Component;
 
 new class extends Component {
     public string $postId;
 
-    // BUG 4 FIX: single input state
     public string $commentBody  = '';
     public ?string $replyTo     = null;
     public string $replyToName  = '';
 
-    // Feature 2: edit own comments
     public ?string $editingCommentId = null;
     public string $editCommentBody   = '';
 
@@ -42,7 +39,7 @@ new class extends Component {
         Comment::create([
             'post_id'           => $this->postId,
             'user_id'           => auth()->id(),
-            'parent_comment_id' => $this->replyTo,
+            'parent_comment_id' => $this->replyTo ?? null,
             'body'              => trim($this->commentBody),
         ]);
 
@@ -50,9 +47,8 @@ new class extends Component {
         $this->replyTo     = null;
         $this->replyToName = '';
 
-        unset($this->comments); // clears the computed cache so it re-fetches
-
-        $this->dispatch('comment-submitted');
+        unset($this->comments);
+        $this->dispatch('$refresh');
     }
 
     public function startReply(string $commentId, string $authorName): void
@@ -107,14 +103,13 @@ new class extends Component {
 }; ?>
 
 <div x-data
-     x-on:focus-comment-input.window="$nextTick(() => $refs.commentInput?.focus())">
+     x-on:focus-comment-input.window="$nextTick(() => $refs.commentInput?.focus())"
+     class="pb-24">
 
   {{-- Comments list --}}
   @foreach($this->comments as $comment)
-    {{-- FIX 2: flex items-start + flex-shrink-0 on avatar --}}
     <div class="flex gap-3 items-start py-3" style="border-bottom:1px solid var(--border)" wire:key="comment-{{ $comment->id }}">
 
-      {{-- FIX 2: fixed avatar size, flex-shrink-0 --}}
       @if($comment->user->profile?->avatar_url)
         <img src="{{ $comment->user->profile->avatar_url }}"
              class="w-8 h-8 rounded-full object-cover flex-shrink-0 mt-0.5"
