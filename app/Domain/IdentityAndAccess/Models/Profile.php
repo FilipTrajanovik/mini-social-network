@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Domain\IdentityAndAccess\Models;
+
+use App\Models\User;
+use Database\Factories\ProfileFactory;
+use Illuminate\Database\Eloquent\Concerns\HasUlids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Profile extends Model
+{
+    /** @use HasFactory<ProfileFactory> */
+    use HasFactory, HasUlids;
+
+    protected static function newFactory(): ProfileFactory
+    {
+        return ProfileFactory::new();
+    }
+
+    protected $fillable = [
+        'user_id',
+        'bio',
+        'avatar_url',
+        'cover_image_url',
+        'location',
+        'website',
+    ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+}
