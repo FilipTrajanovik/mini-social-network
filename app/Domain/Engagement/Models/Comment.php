@@ -3,7 +3,7 @@
 namespace App\Domain\Engagement\Models;
 
 use App\Domain\Content\Models\Post;
-use App\Domain\IdentityAndAccess\Models\User;
+use App\Models\User;
 use Database\Factories\CommentFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
