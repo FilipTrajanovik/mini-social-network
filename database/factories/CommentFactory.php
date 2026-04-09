@@ -20,7 +20,23 @@ class CommentFactory extends Factory
             'post_id' => Post::factory(),
             'user_id' => User::factory(),
             'parent_comment_id' => null,
-            'body' => fake()->sentences(fake()->numberBetween(1, 4), true),
+            'body' => fake()->randomElement([
+                'This is so true!',
+                'Love this!',
+                'Couldn\'t agree more.',
+                'Where was this taken?',
+                'This made my day, thank you!',
+                'Absolutely stunning!',
+                'Same here, honestly.',
+                'I needed to hear this today.',
+                'Goals right there!',
+                'You always know what to say.',
+                'This is everything.',
+                'Tell me more!',
+                'Saving this for later.',
+                'So relatable!',
+                'Okay but this is literally me every time.',
+            ]),
         ];
     }
 

@@ -16,6 +16,60 @@ use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
+    private array $postBodies = [
+        "Just got back from an amazing hike! The views were absolutely worth every step.",
+        "Anyone else think coffee is the only reason Monday mornings are survivable?",
+        "Working on a new project and honestly loving every minute of it.",
+        "Throwback to the best road trip of my life. Miss those days so much.",
+        "Hot take: pineapple on pizza is actually good. Fight me.",
+        "Finally finished that book I've been meaning to read for months. 10/10 would recommend.",
+        "There is nothing better than a lazy Sunday with no plans whatsoever.",
+        "Cooked a new recipe tonight and somehow it actually turned out great. Small wins!",
+        "The weather today was absolutely perfect. Hope everyone got to enjoy it.",
+        "Reminder that it's okay to take a break. Rest is productive too.",
+        "Just hit a personal best at the gym today. All those early mornings are paying off.",
+        "Can we talk about how good this sunset looks? Nature never misses.",
+        "Three years at this job and I still learn something new every single day.",
+        "Unpopular opinion: mornings are actually kind of magical if you wake up early enough.",
+        "Nothing beats catching up with old friends over good food. Needed that today.",
+        "Spent the afternoon reorganising my desk and now I feel like a brand new person.",
+        "Just discovered a tiny café around the corner and I think I found my new favourite spot.",
+        "The older I get the more I appreciate a quiet evening at home.",
+        "Started learning guitar last week. My fingers hurt but I'm obsessed.",
+        "Some days you just need to go for a long walk and clear your head.",
+    ];
+
+    private array $commentBodies = [
+        'This is so true!',
+        'Love this!',
+        "Couldn't agree more.",
+        'Where was this taken?',
+        'This made my day, thank you!',
+        'Absolutely stunning!',
+        'Same here, honestly.',
+        'I needed to hear this today.',
+        'Goals right there!',
+        'You always know what to say.',
+        'This is everything.',
+        'Tell me more!',
+        'Saving this for later.',
+        'So relatable!',
+        'Okay but this is literally me every time.',
+    ];
+
+    private array $bios = [
+        'Coffee lover. Amateur photographer. Always chasing sunsets.',
+        'Software engineer by day, home cook by night.',
+        'Traveller at heart. Currently exploring one city at a time.',
+        'Dog mum. Book hoarder. Lover of long hikes and strong tea.',
+        'Just a person trying to make great things and eat good food.',
+        'Fitness enthusiast. Early riser. Probably thinking about tacos right now.',
+        'Creative director. Design nerd. Obsessed with good typography.',
+        'Outdoor adventurer. Weekend camper. Coffee before anything else.',
+        'Music producer by passion, accountant by trade. Life is interesting.',
+        'Plant parent. Yoga practitioner. Firm believer in afternoon naps.',
+    ];
+
     public function run(): void
     {
         // ── 1. Users + Profiles ──────────────────────────────────────────────
@@ -27,7 +81,7 @@ class DatabaseSeeder extends Seeder
 
             Profile::create([
                 'user_id'        => $user->id,
-                'bio'            => fake()->sentences(fake()->numberBetween(1, 3), true),
+                'bio'            => fake()->randomElement($this->bios),
                 'avatar_url'     => "https://i.pravatar.cc/150?u={$user->email}",
                 'cover_image_url'=> "https://picsum.photos/seed/{$id}/800/300",
                 'location'       => fake()->city() . ', ' . fake()->country(),
@@ -66,7 +120,7 @@ class DatabaseSeeder extends Seeder
             for ($i = 0; $i < $postCount; $i++) {
                 $post = Post::create([
                     'user_id' => $user->id,
-                    'body'    => fake()->paragraphs(fake()->numberBetween(1, 3), true),
+                    'body'    => fake()->randomElement($this->postBodies),
                 ]);
 
                 $mediaType = fake()->randomElement(['none', 'one_image', 'two_images', 'three_images', 'video']);
@@ -88,7 +142,7 @@ class DatabaseSeeder extends Seeder
             $user = $users->random();
             $post = Post::create([
                 'user_id' => $user->id,
-                'body'    => fake()->paragraphs(2, true),
+                'body'    => fake()->randomElement($this->postBodies),
             ]);
             $this->attachImages($post, 1);
             $posts->push($post);
@@ -131,7 +185,7 @@ class DatabaseSeeder extends Seeder
                     'post_id'           => $post->id,
                     'user_id'           => $commenter->id,
                     'parent_comment_id' => null,
-                    'body'              => fake()->sentences(fake()->numberBetween(1, 3), true),
+                    'body'              => fake()->randomElement($this->commentBodies),
                 ]);
 
                 $allComments->push($comment);
@@ -147,7 +201,7 @@ class DatabaseSeeder extends Seeder
                             'post_id'           => $post->id,
                             'user_id'           => $replier->id,
                             'parent_comment_id' => $comment->id,
-                            'body'              => fake()->sentences(fake()->numberBetween(1, 2), true),
+                            'body'              => fake()->randomElement($this->commentBodies),
                         ]);
 
                         $allComments->push($reply);
